@@ -77,3 +77,5 @@
  .galaxy-content>.galaxy-heading{padding:20px 12px 0}.galaxy-content>.galaxy-stage{height:auto;padding:20px;gap:16px}
  .galaxy-orbit-card{width:100%}.galaxy-content>.galaxy-controls{padding:0 20px 20px}
 }
+
+.galaxy-orbit-card.portrait video{object-fit:contain}

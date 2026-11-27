@@ -33,13 +33,16 @@ export function routeAppearance(progress:number){
  return {scale:.14+smooth(0,.72,progress)*.96,opacity:smooth(0,.07,progress)*(1-smooth(.73,1,progress))};
 }
 export const orbitCount=16;
-export const orbitPeriod=42/1.15;
+const previousOrbitPeriod=42/1.15;
+// Advance the previous clock at 2x on launch, easing to 1.5x at the edge.
+export const orbitPeriod=-2*previousOrbitPeriod*Math.log(.75);
 export const armLaunchDelays=[0,7/96,7/96,22/96].map(phase=>1.2+phase*orbitPeriod);
 export function galaxyFrame(index:number,seconds:number){
  const arm=Math.floor(index/4),slot=index%4;
  const launchAt=armLaunchDelays[arm]+slot*orbitPeriod/4;
  const active=seconds>=launchAt;
- const phase=active?((seconds-launchAt)%orbitPeriod)/orbitPeriod:0;
+ const cycleSeconds=active?(seconds-launchAt)%orbitPeriod:0;
+ const phase=-4*Math.expm1(-.5*cycleSeconds/previousOrbitPeriod);
  const progress=Math.log1p(3*phase)/Math.log(4);
  return {...routePoint(arm,progress),...routeAppearance(progress),arm,progress,active,launchAt};
 }
