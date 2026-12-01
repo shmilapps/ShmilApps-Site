@@ -70,9 +70,9 @@
       },
       {
         "title": "תמחור",
-        "summary": "הקמה ב־500 ש״ח, כולל שיחות אישיות. קבוצות: 3 ש״ח לחודש לכל חבר בקבוצה, ומינימום 50 ש״ח לחודש. עלות השימוש בבינה מלאכותית בנפרד, לפי שימוש בפועל. המחירים כוללים מע״מ; הבוט אינו נספר לחיוב.",
+        "summary": "הקמה ב־1,500 ש״ח, כולל שיחות אישיות. קבוצות: 3 ש״ח לחודש לכל חבר בקבוצה, ומינימום 50 ש״ח לחודש. עלות השימוש בבינה מלאכותית בנפרד, לפי שימוש בפועל. המחירים כוללים מע״מ; הבוט אינו נספר לחיוב.",
         "body": [
-          "הקמה – 500 ש״ח",
+          "הקמה – 1,500 ש״ח",
           "ההקמה כוללת את בניית קובץ הידע של העסק, הגדרת האישיות והטון, חיבור למספר הוואטסאפ, בדיקות בקבוצה סגורה, הדרכה ותמיכה ראשונית.",
           "שיחות אישיות – כלול בהקמה",
           "המענה בשיחות אישיות, כמומחה שמכיר את העסק, כלול במחיר ההקמה, בלי תשלום חודשי נוסף.",
@@ -117,7 +117,7 @@
           },
           {
             "question": "כמה זה עולה?",
-            "answer": "ההקמה עולה 500 ש״ח, וכוללת את השיחות האישיות. על כל קבוצה משלמים 3 ש״ח לחודש לכל חבר, לפי ממוצע חודשי ולפחות 50 ש״ח לחודש. עלות השימוש בבינה מלאכותית בנפרד, לפי השימוש בפועל."
+            "answer": "ההקמה עולה 1,500 ש״ח, וכוללת את השיחות האישיות. על כל קבוצה משלמים 3 ש״ח לחודש לכל חבר, לפי ממוצע חודשי ולפחות 50 ש״ח לחודש. עלות השימוש בבינה מלאכותית בנפרד, לפי השימוש בפועל."
           },
           {
             "question": "כמה עולה השימוש בבינה המלאכותית?",
@@ -230,9 +230,9 @@
       },
       {
         "title": "Pricing",
-        "summary": "₪500 setup, including private-chat functionality. Groups cost ₪3 per member per month, with a minimum of ₪50 per group per month. AI usage is billed separately at actual usage. Prices include VAT.",
+        "summary": "₪1,500 setup, including private-chat functionality. Groups cost ₪3 per member per month, with a minimum of ₪50 per group per month. AI usage is billed separately at actual usage. Prices include VAT.",
         "body": [
-          "### Setup — ₪500",
+          "### Setup — ₪1,500",
           "Includes preparation of the business knowledge file, personality and tone settings, connection to WhatsApp, closed-group testing, basic training and initial support.",
           "Private chats — included",
           "Private-chat functionality is included in setup, without an additional monthly service fee for private chats. AI usage remains payable separately.",
@@ -277,7 +277,7 @@
           },
           {
             "question": "What does it cost?",
-            "answer": "₪500 setup, including private-chat functionality. Each group costs ₪3 per member per month based on average membership, with a minimum of ₪50 per group. AI usage is separate. Prices include VAT."
+            "answer": "₪1,500 setup, including private-chat functionality. Each group costs ₪3 per member per month based on average membership, with a minimum of ₪50 per group. AI usage is separate. Prices include VAT."
           },
           {
             "question": "How much does AI usage cost?",
