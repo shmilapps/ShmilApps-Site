@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 const images:Record<string,string>={
+ 'whatsapp-bot':'/brand/ai/shmilapps-ai-bot-icon-512.png',
  'quote-cost-reduction':'/brand/examples/dollars.png',
  'training-enrichment':'/brand/examples/bitcoin.png',
  'stock-crypto-research':'/brand/examples/link.png',

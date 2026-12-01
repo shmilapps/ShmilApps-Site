@@ -13,6 +13,8 @@ import TrainingExampleBook from '../components/TrainingExampleBook';
 import LinkReviewBook from '../components/LinkReviewBook';
 import ExchangeCaseStudy from '../components/ExchangeCaseStudy';
 
+import whatsappService from '../components/whatsappService.json';
+
 const content = {
   he: {
     status: 'האתר בבנייה',
@@ -41,7 +43,7 @@ const content = {
       closeMenu: 'סגור תפריט',
       openMenu: 'פתח תפריט',
     },
-    servicesMenu: ['פיתוח אפליקציות', 'פיתוח תוכנה ומערכות ניהול', 'פיתוח אתרי עסק | מותגי תוכנה | לוגו | פרסומות', 'איפיון צרכים (גם בצורת FDE אצל הלקוח)', 'אוטומציות ו־AI', 'אינטגרציה ופתרונות לעסקים', 'סקרי שוק', 'הוזלת הצעות מחיר קיימות', 'הדרכות והעשרה', 'סקירות מניות וקריפטו', 'תחקירי קריפטו מול בורסאות'],
+    servicesMenu: ['פיתוח אפליקציות', 'פיתוח תוכנה ומערכות ניהול', 'פיתוח אתרי עסק | מותגי תוכנה | לוגו | פרסומות', 'איפיון צרכים (גם בצורת FDE אצל הלקוח)', 'אוטומציות ו־AI', 'אינטגרציה ופתרונות לעסקים', 'סקרי שוק', 'הוזלת הצעות מחיר קיימות', 'הדרכות והעשרה', 'סקירות מניות וקריפטו', 'תחקירי קריפטו מול בורסאות', 'בוט לניהול WhatsApp — אישי וקבוצתי'],
   },
   en: {
     status: 'Website under construction',
@@ -70,7 +72,7 @@ const content = {
       closeMenu: 'Close menu',
       openMenu: 'Open menu',
     },
-    servicesMenu: ['App development', 'Software and management systems', 'Websites | Software brands | Logos | Ads.', 'Needs discovery (including on-site FDE)', 'Automation and AI', 'Business integrations and solutions', 'Market research', 'Reducing existing quote costs', 'Training and enrichment', 'Stock and crypto research', 'Crypto exchange investigations'],
+    servicesMenu: ['App development', 'Software and management systems', 'Websites | Software brands | Logos | Ads.', 'Needs discovery (including on-site FDE)', 'Automation and AI', 'Business integrations and solutions', 'Market research', 'Reducing existing quote costs', 'Training and enrichment', 'Stock and crypto research', 'Crypto exchange investigations', 'WhatsApp bot — private chats and groups'],
   },
 };
 
@@ -162,6 +164,7 @@ const serviceHrefs = [
   '/services/training-enrichment',
   '/services/stock-crypto-research',
   '/services/crypto-exchange-investigations',
+  '/services/whatsapp-bot',
 ];
 
 const servicesContent: Record<'he' | 'en', ServiceSummary[]> = {
@@ -177,6 +180,7 @@ const servicesContent: Record<'he' | 'en', ServiceSummary[]> = {
     { title: 'הדרכות והעשרה', summary: 'הדרכות AI, חינוך פיננסי, שוק ההון וקריפטו לעסקים, צוותים ויחידים.', href: '/services/training-enrichment' },
     { title: 'סקירות מניות וקריפטו', summary: 'מחקר וניתוח מסודר של חברה, מניה או מטבע קריפטו, כולל נתונים, סיכונים, תרחישים ונקודות שדורשות זהירות.', href: '/services/stock-crypto-research' },
     { title: 'תחקירי קריפטו מול בורסאות', summary: 'ליווי במקרים של אירועי מסחר חריגים, טעויות מערכת, מינוף, ליקווידציות ובניית תחקיר מסודר מול בורסות.', href: '/services/crypto-exchange-investigations' },
+    { title: 'בוט לניהול WhatsApp — אישי וקבוצתי', summary: 'מענה חכם ללקוחות בשיחות אישיות, וחבר זמין לקבוצות — עם ידע, אישיות, תמלול וסיכומי שיחות.', href: '/services/whatsapp-bot' },
   ],
   en: [
     { title: 'App development', summary: 'Mobile and web applications tailored to the business, from idea to working product.', href: '/services/app-development' },
@@ -190,6 +194,7 @@ const servicesContent: Record<'he' | 'en', ServiceSummary[]> = {
     { title: 'Training and enrichment', summary: 'AI, financial education, capital markets and crypto training for businesses, teams and individuals.', href: '/services/training-enrichment' },
     { title: 'Stock and crypto research', summary: 'Structured research and analysis of a company, stock or crypto asset, including data, risks, scenarios and points that require caution.', href: '/services/stock-crypto-research' },
     { title: 'Crypto exchange investigations', summary: 'Support for unusual trading events, platform errors, leverage, liquidations and structured investigations with crypto exchanges.', href: '/services/crypto-exchange-investigations' },
+    { title: 'WhatsApp bot — private chats and groups', summary: 'Smart customer responses in private chats and an available group assistant, with tailored knowledge, personality, transcription and summaries.', href: '/services/whatsapp-bot' },
   ],
 };
 
@@ -2641,11 +2646,12 @@ export default function Home() {
   const isTrainingRoute = currentPath === '/services/training-enrichment';
   const isQuoteCostRoute = currentPath === '/services/quote-cost-reduction';
   const isMarketRoute = currentPath === '/services/market-research';
-  const servicePage = isExchangeRoute ? exchangeInvestigationsPage[language] : isStockCryptoRoute ? stockCryptoPage[language] : isTrainingRoute ? trainingEnrichmentPage[language] : isQuoteCostRoute ? quoteCostReductionPage[language] : isMarketRoute ? marketResearchPage[language] : isIntegrationsRoute ? integrationsPage[language] : isAutomationRoute ? automationAiPage[language] : isFdeRoute ? needsDiscoveryPage[language] : isWebsitesBrandingRoute ? websitesBrandingPage[language] : isSoftwareManagementRoute ? softwareManagementPage[language] : appPage;
+  const isWhatsappRoute = currentPath === '/services/whatsapp-bot';
+  const servicePage: typeof appDevelopmentPage['he'] = isWhatsappRoute ? whatsappService[language] : isExchangeRoute ? exchangeInvestigationsPage[language] : isStockCryptoRoute ? stockCryptoPage[language] : isTrainingRoute ? trainingEnrichmentPage[language] : isQuoteCostRoute ? quoteCostReductionPage[language] : isMarketRoute ? marketResearchPage[language] : isIntegrationsRoute ? integrationsPage[language] : isAutomationRoute ? automationAiPage[language] : isFdeRoute ? needsDiscoveryPage[language] : isWebsitesBrandingRoute ? websitesBrandingPage[language] : isSoftwareManagementRoute ? softwareManagementPage[language] : appPage;
   const softwareCase = shmilaClickCaseStudy[language];
-  const serviceId = isExchangeRoute ? 'crypto-exchange-investigations' : isStockCryptoRoute ? 'stock-crypto-research' : isTrainingRoute ? 'training-enrichment' : isQuoteCostRoute ? 'quote-cost-reduction' : isMarketRoute ? 'market-research' : isIntegrationsRoute ? 'business-integrations' : isAutomationRoute ? 'automation-ai' : isFdeRoute ? 'needs-discovery-fde' : isWebsitesBrandingRoute ? 'websites-and-branding' : isSoftwareManagementRoute ? 'software-management' : 'app-development';
+  const serviceId = isWhatsappRoute ? 'whatsapp-bot' : isExchangeRoute ? 'crypto-exchange-investigations' : isStockCryptoRoute ? 'stock-crypto-research' : isTrainingRoute ? 'training-enrichment' : isQuoteCostRoute ? 'quote-cost-reduction' : isMarketRoute ? 'market-research' : isIntegrationsRoute ? 'business-integrations' : isAutomationRoute ? 'automation-ai' : isFdeRoute ? 'needs-discovery-fde' : isWebsitesBrandingRoute ? 'websites-and-branding' : isSoftwareManagementRoute ? 'software-management' : 'app-development';
   const websiteCase = websiteBrandCaseStudy[language];
-  const serviceHero = isExchangeRoute ? '/brand/services/crypto-exchange-investigations-hero-6500x500-v1.webp' : isStockCryptoRoute ? '/brand/services/stocks-crypto-hero-6500x500-v1.webp' : isTrainingRoute ? '/brand/services/training-enrichment-hero-6500x500-v2.webp' : isQuoteCostRoute ? '/brand/services/quote-cost-reduction-hero-6500x500-v3.webp' : isMarketRoute ? '/brand/services/market-research-hero-6500x500-v1.webp' : isIntegrationsRoute ? '/brand/services/business-integrations-hero-6500x500-v2.webp' : isAutomationRoute ? '/brand/services/automation-ai-hero-6500x500-v3.webp' : isFdeRoute ? '/brand/services/needs-discovery-fde-hero-6500x500-v1.webp' : isWebsitesBrandingRoute ? '/brand/services/business-websites-brand-hero-6500x500-v2.webp' : isSoftwareManagementRoute ? '/brand/services/software-management-hero-6500x500-v1.webp' : '/brand/services/app-development-hero-6500x500-v2.webp';
+  const serviceHero = isWhatsappRoute ? '/brand/services/whatsapp-bot-desktop.webp' : isExchangeRoute ? '/brand/services/crypto-exchange-investigations-hero-6500x500-v1.webp' : isStockCryptoRoute ? '/brand/services/stocks-crypto-hero-6500x500-v1.webp' : isTrainingRoute ? '/brand/services/training-enrichment-hero-6500x500-v2.webp' : isQuoteCostRoute ? '/brand/services/quote-cost-reduction-hero-6500x500-v3.webp' : isMarketRoute ? '/brand/services/market-research-hero-6500x500-v1.webp' : isIntegrationsRoute ? '/brand/services/business-integrations-hero-6500x500-v2.webp' : isAutomationRoute ? '/brand/services/automation-ai-hero-6500x500-v3.webp' : isFdeRoute ? '/brand/services/needs-discovery-fde-hero-6500x500-v1.webp' : isWebsitesBrandingRoute ? '/brand/services/business-websites-brand-hero-6500x500-v2.webp' : isSoftwareManagementRoute ? '/brand/services/software-management-hero-6500x500-v1.webp' : '/brand/services/app-development-hero-6500x500-v2.webp';
   const isContactRoute = currentPath === '/contact';
   const isAiAssistantRoute = currentPath === '/ai-assistant';
   return (
@@ -2817,10 +2823,10 @@ export default function Home() {
             <p className="ai-page-note">{aiPage.note}</p>
           </div>
         </section>
-      ) : (isAppDevelopmentRoute || isSoftwareManagementRoute || isWebsitesBrandingRoute || isFdeRoute || isAutomationRoute || isIntegrationsRoute || isMarketRoute || isQuoteCostRoute || isTrainingRoute || isStockCryptoRoute || isExchangeRoute) ? (
+      ) : (isWhatsappRoute || isAppDevelopmentRoute || isSoftwareManagementRoute || isWebsitesBrandingRoute || isFdeRoute || isAutomationRoute || isIntegrationsRoute || isMarketRoute || isQuoteCostRoute || isTrainingRoute || isStockCryptoRoute || isExchangeRoute) ? (
         <section id={`service-${serviceId}`} className="service-page" aria-labelledby={`${serviceId}-title`}>
           <div ref={stickyHeroRef} className="service-sticky-area">
-            <div className="service-sticky-hero" aria-hidden="true" style={{ backgroundImage: `url(${serviceHero})` }} />
+            <div className={"service-sticky-hero"+(isWhatsappRoute?" whatsapp-service-hero":"")} aria-hidden="true" style={isWhatsappRoute?undefined:{ backgroundImage: `url(${serviceHero})` }}>{isWhatsappRoute&&<picture><source media="(max-width: 900px)" srcSet="/brand/services/whatsapp-bot-mobile.webp"/><img src="/brand/services/whatsapp-bot-desktop.webp" alt="" width="6500" height="500"/></picture>}</div>
             <div className="service-hero-titlebar" dir={isHebrew ? 'rtl' : 'ltr'}>
               <h2 id={`${serviceId}-title`}>{servicePage.title}</h2>
               <p>{servicePage.subtitle}</p>
