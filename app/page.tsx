@@ -3006,7 +3006,7 @@ export default function Home() {
               {servicePage.contact.lines.map((line) => <p key={line}>{line}</p>)}
               <div className="service-contact-links">
                 <a href="tel:+972547886780" dir={isHebrew ? 'rtl' : 'ltr'}><span className="contact-icon" aria-hidden="true">☎</span><span>{servicePage.contact.phone}</span><bdi>+972547886780</bdi></a>
-                <a href="https://wa.me/972547886780" target="_blank" rel="noreferrer" dir={isHebrew ? 'rtl' : 'ltr'}><span className="contact-icon" aria-hidden="true">💬</span><span>{servicePage.contact.whatsapp}</span></a>
+                <a href="https://wa.me/972524740254" target="_blank" rel="noreferrer" dir={isHebrew ? 'rtl' : 'ltr'}><span className="contact-icon" aria-hidden="true">💬</span><span>{isHebrew ? 'וואטסאפ ישירות לבוט' : 'WhatsApp the bot directly'}</span></a>
                 <a href="mailto:shmilapps@gmail.com" dir={isHebrew ? 'rtl' : 'ltr'}><span className="contact-icon" aria-hidden="true">✉</span><span>{servicePage.contact.email}</span><bdi>shmilapps@gmail.com</bdi></a>
               </div>
             </section>

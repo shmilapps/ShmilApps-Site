@@ -32,7 +32,7 @@ export default function ContactSection({ language, services, standalone = false 
         <section className="contact-direct-card" aria-labelledby={`${uid}-direct`}>
           <div className="contact-person"><div><h3 id={`${uid}-direct`}>{he ? 'בואו נדבר ישירות' : 'Let’s talk directly'}</h3><p>{he ? 'ליאור שמילה · ShmilApps' : 'Lior Shmila · ShmilApps'}</p></div><img src="/brand/ai/shmilapps-ai-bot-icon-192.png" alt="" width="82" height="82" loading="lazy"/></div>
           <div className="contact-direct-links">
-            <a className="contact-direct-link contact-whatsapp" href="https://wa.me/972547886780" target="_blank" rel="noreferrer"><span className="contact-direct-icon"><ContactIcon type="chat"/></span><span><small>{he ? 'וואטסאפ ישיר לליאור' : 'WhatsApp Lior directly'}</small><bdi>054-7886780</bdi></span></a>
+            <a className="contact-direct-link contact-whatsapp" href="https://wa.me/972524740254" target="_blank" rel="noreferrer"><span className="contact-direct-icon"><ContactIcon type="chat"/></span><span><small>{he ? 'וואטסאפ ישירות לבוט' : 'WhatsApp the bot directly'}</small><bdi>052-4740254</bdi></span></a>
             <a className="contact-direct-link" href="tel:+972547886780"><span className="contact-direct-icon"><ContactIcon type="phone"/></span><span><small>{he ? 'טלפון' : 'Phone'}</small><bdi>054-7886780</bdi></span></a>
             <a className="contact-direct-link" href="mailto:shmilapps@gmail.com"><span className="contact-direct-icon"><ContactIcon type="mail"/></span><span><small>{he ? 'אימייל' : 'Email'}</small><bdi>shmilapps@gmail.com</bdi></span></a>
           </div>
@@ -53,7 +53,7 @@ export default function ContactSection({ language, services, standalone = false 
           `${he ? 'נושא' : 'Subject'}: ${topicName}`,
           '', String(values.get('message') || '').trim(),
         ];
-        window.open('https://wa.me/972547886780?text=' + encodeURIComponent(fields.join('\n')), '_blank', 'noopener,noreferrer');
+        window.open('https://wa.me/972524740254?text=' + encodeURIComponent(fields.join('\n')), '_blank', 'noopener,noreferrer');
         setPrepared(true);
       }}>
         <h3 id={`${uid}-form-title`}>{he ? 'ספרו לנו מה יש לכם בראש' : 'Tell us what you have in mind'}</h3>

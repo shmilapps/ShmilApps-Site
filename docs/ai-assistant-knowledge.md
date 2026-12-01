@@ -337,3 +337,5 @@ I’m here to help with ShmilApps and our services. If you have a business need,
 
 
 WhatsApp bot service /services/whatsapp-bot: Private business chats and groups. Business knowledge, per-chat personality, Hebrew voice/video transcription, image/PDF understanding, imported group history, web search and owner control. Groups respond only when addressed. Setup ₪500 incl. VAT and private chats; groups ₪3 per human member monthly average, minimum ₪50/group/month; bot excluded. AI usage separate via client-owned provider accounts, to be created if needed. Runs on client computer/server; stored history not stored by ShmilApps; deletion on request. Basic setup a few days, tailored groups/history 1–2 weeks. Do not describe the WhatsApp connection method.
+
+WhatsApp: https://wa.me/972524740254 (ShmilApps bot). Voice calls: +972547886780 (Lior).
