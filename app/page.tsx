@@ -2845,6 +2845,9 @@ export default function Home() {
             <div className="service-hero-titlebar" dir={isHebrew ? 'rtl' : 'ltr'}>
               <h2 id={`${serviceId}-title`}>{servicePage.title}</h2>
               <p>{servicePage.subtitle}</p>
+              {isWhatsappRoute && (
+                <a className="market-order-cta online-order-cta" href={shmilBotUrl} target="_blank" rel="noopener noreferrer">{shmilBotLabel}</a>
+              )}
               {(isMarketRoute || isStockCryptoRoute || isWebsitesBrandingRoute) ? <a className="market-order-cta online-order-cta" href={isMarketRoute?'#market-order':isStockCryptoRoute?'#stock-order':'#branding-order'} onClick={event=>{event.preventDefault();openOnlineOrder(isMarketRoute?'market-order':isStockCryptoRoute?'stock-order':'branding-order');}}>{isHebrew?'הזמן עכשיו':'Order now'}</a> : null}
             </div>
           </div>
@@ -2869,7 +2872,7 @@ export default function Home() {
                 </summary>
                 <div className="service-detail-body" dir={isHebrew ? 'rtl' : 'ltr'}>
                   {isWhatsappRoute && /דוגמ|example/i.test(panel.title) && (
-                    <a className="shmilbot-link" href={shmilBotUrl} target="_blank" rel="noopener noreferrer">{shmilBotLabel}</a>
+                    <a className="market-order-cta online-order-cta" href={shmilBotUrl} target="_blank" rel="noopener noreferrer">{shmilBotLabel}</a>
                   )}
                   {isExamplePanel ? (
                     <article className="case-study-card service-example-card" dir={isHebrew ? 'rtl' : 'ltr'}>
