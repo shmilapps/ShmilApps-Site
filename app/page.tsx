@@ -2648,6 +2648,8 @@ export default function Home() {
   const isQuoteCostRoute = currentPath === '/services/quote-cost-reduction';
   const isMarketRoute = currentPath === '/services/market-research';
   const isWhatsappRoute = currentPath === '/services/whatsapp-bot';
+  const shmilBotUrl = 'https://wa.me/972524740254';
+  const shmilBotLabel = isHebrew ? 'דברו עם שמילבוט בוואטסאפ' : 'Chat with ShmilBot on WhatsApp';
   const servicePage: typeof appDevelopmentPage['he'] = isWhatsappRoute ? whatsappService[language] : isExchangeRoute ? exchangeInvestigationsPage[language] : isStockCryptoRoute ? stockCryptoPage[language] : isTrainingRoute ? trainingEnrichmentPage[language] : isQuoteCostRoute ? quoteCostReductionPage[language] : isMarketRoute ? marketResearchPage[language] : isIntegrationsRoute ? integrationsPage[language] : isAutomationRoute ? automationAiPage[language] : isFdeRoute ? needsDiscoveryPage[language] : isWebsitesBrandingRoute ? websitesBrandingPage[language] : isSoftwareManagementRoute ? softwareManagementPage[language] : appPage;
   const softwareCase = shmilaClickCaseStudy[language];
   const serviceId = isWhatsappRoute ? 'whatsapp-bot' : isExchangeRoute ? 'crypto-exchange-investigations' : isStockCryptoRoute ? 'stock-crypto-research' : isTrainingRoute ? 'training-enrichment' : isQuoteCostRoute ? 'quote-cost-reduction' : isMarketRoute ? 'market-research' : isIntegrationsRoute ? 'business-integrations' : isAutomationRoute ? 'automation-ai' : isFdeRoute ? 'needs-discovery-fde' : isWebsitesBrandingRoute ? 'websites-and-branding' : isSoftwareManagementRoute ? 'software-management' : 'app-development';
@@ -2688,7 +2690,12 @@ export default function Home() {
           <a href={withLanguage(navAnchors.contact)}>{text.nav.contact}</a>
         </nav>
         <div className="header-actions">
-          <a className="ai-link" href={withLanguage(navAnchors.assistant)}>{text.nav.assistant}</a>
+          <div className="header-chat-links">
+            <a className="ai-link" href={withLanguage(navAnchors.assistant)}>{text.nav.assistant}</a>
+            <a className="shmilbot-link" href={shmilBotUrl} target="_blank" rel="noopener noreferrer" aria-label={shmilBotLabel}>
+              {isHebrew ? 'שמילבוט' : 'ShmilBot'}
+            </a>
+          </div>
           <div className="language-switcher" role="group" aria-label="Language selection">
             <button className={isHebrew ? 'active' : ''} type="button" onClick={() => setLanguage('he')} aria-pressed={isHebrew}><img src="/brand/flag-il.svg" alt="" /> <span>HE</span></button>
             <button className={!isHebrew ? 'active' : ''} type="button" onClick={() => setLanguage('en')} aria-pressed={!isHebrew}><img src="/brand/flag-us.svg" alt="" /> <span>EN</span></button>
@@ -2861,6 +2868,9 @@ export default function Home() {
                   <em><span className="more-text">{text.nav.more}</span><span className="less-text">{text.nav.less}</span></em>
                 </summary>
                 <div className="service-detail-body" dir={isHebrew ? 'rtl' : 'ltr'}>
+                  {isWhatsappRoute && /דוגמ|example/i.test(panel.title) && (
+                    <a className="shmilbot-link" href={shmilBotUrl} target="_blank" rel="noopener noreferrer">{shmilBotLabel}</a>
+                  )}
                   {isExamplePanel ? (
                     <article className="case-study-card service-example-card" dir={isHebrew ? 'rtl' : 'ltr'}>
                       <header className="case-study-header">
