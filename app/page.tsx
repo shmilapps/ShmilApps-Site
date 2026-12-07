@@ -14,6 +14,7 @@ import LinkReviewBook from '../components/LinkReviewBook';
 import ExchangeCaseStudy from '../components/ExchangeCaseStudy';
 
 import whatsappService from '../components/whatsappService.json';
+import PrivacyPolicy from '../components/PrivacyPolicy';
 
 const content = {
   he: {
@@ -2725,7 +2726,9 @@ export default function Home() {
           </nav>
         </div>
       </header>
-      {isContactRoute ? (
+      {currentPath.replace(/\/$/, '') === '/privacy' ? (
+        <PrivacyPolicy language={language} />
+      ) : isContactRoute ? (
         <ContactSection key={language} language={language} services={services} standalone />
       ) : isAiAssistantRoute ? (
         <section id="ai-assistant-page" className="service-page ai-page" aria-labelledby="ai-page-title">
@@ -2800,6 +2803,10 @@ export default function Home() {
                   ))}
                 </div>
               </details>
+              <p id="ai-privacy-notice">
+                {isHebrew ? 'השימוש בעוזר הוא רשות. ההודעה והודעות אחרונות נשלחות ל־OpenAI כדי להשיב. ' : 'Using the assistant is optional. Your message and recent messages are sent to OpenAI to generate a response. '}
+                <a className="footer-privacy-link" href={withLanguage('/privacy')}>{isHebrew ? 'מדיניות פרטיות' : 'Privacy Policy'}</a>
+              </p>
               <form className="ai-chat-input" onSubmit={(event) => { event.preventDefault(); sendAiMessage(); }}>
                 <textarea
                   ref={aiInputRef}
@@ -2814,6 +2821,7 @@ export default function Home() {
                   }}
                   placeholder={aiPage.placeholder}
                   aria-label={aiPage.placeholder}
+                  aria-describedby="ai-privacy-notice"
                   maxLength={1500}
                 />
                 <button type="submit" disabled={aiLoading}>{aiPage.send}</button>
@@ -3084,7 +3092,9 @@ export default function Home() {
 
       </section>
       )}
-      <footer>© 2026 ShmilApps · shmilapps.com</footer>
+      <footer>© 2026 ShmilApps · shmilapps.com <span aria-hidden="true">·</span>{' '}
+        <a className="footer-privacy-link" href={withLanguage('/privacy')}>{isHebrew ? 'מדיניות פרטיות' : 'Privacy Policy'}</a>
+      </footer>
     </main>
   );
 }

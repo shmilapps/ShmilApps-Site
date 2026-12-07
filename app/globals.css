@@ -3121,3 +3121,18 @@ main[dir="rtl"] .ai-chat-input {
 .whatsapp-service-hero::before{display:none}
 
 @media(max-width:900px){.service-sticky-area .whatsapp-service-hero{height:clamp(180px,66.6667vw,260px);min-height:clamp(180px,66.6667vw,260px);max-height:clamp(180px,66.6667vw,260px)}}
+
+.privacy-policy {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-block: clamp(100px, 15vw, 170px) 48px;
+  color: #f4f6ee;
+  font-size: 1rem;
+  line-height: 1.75;
+  text-align: start;
+}
+
+.privacy-policy h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.privacy-policy h2 { font-size: 1.25rem; margin-block: 1.4em .35em; }
+.privacy-policy p { margin-block: .4em; }
+.privacy-policy a, .footer-privacy-link { color: #d2fb77; text-decoration: underline; }
