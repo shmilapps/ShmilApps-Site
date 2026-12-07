@@ -3139,26 +3139,10 @@ main[dir="rtl"] .ai-chat-input {
 
 .header-chat-links { display: inline-flex; align-items: center; gap: 6px; }
 
-.shmilbot-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 34px;
-  padding: 4px 10px;
-  border: 1px solid #55ca84;
-  border-radius: 999px;
-  background: #123d27;
-  color: #fff;
-  font-size: .875rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.shmilbot-link:hover, .shmilbot-link:focus-visible { background: #205c3a; }
-.service-detail-body > .shmilbot-link { margin-block-end: 12px; }
+.header-shmilbot-link { margin-top: 0; white-space: nowrap; }
 
 @media (max-width: 900px) {
+  .site-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important; }
   .site-header .header-chat-links { grid-area: 1 / 2; justify-self: center; }
-  .header-chat-links .shmilbot-link { padding-inline: 6px; }
+  .header-chat-links .header-shmilbot-link { padding-inline: 9px; }
 }

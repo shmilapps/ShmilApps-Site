@@ -2649,7 +2649,7 @@ export default function Home() {
   const isMarketRoute = currentPath === '/services/market-research';
   const isWhatsappRoute = currentPath === '/services/whatsapp-bot';
   const shmilBotUrl = 'https://wa.me/972524740254';
-  const shmilBotLabel = isHebrew ? 'דברו עם שמילבוט בוואטסאפ' : 'Chat with ShmilBot on WhatsApp';
+  const shmilBotLabel = isHebrew ? 'דברו עם ShmilBot בוואטסאפ' : 'Chat with ShmilBot on WhatsApp';
   const servicePage: typeof appDevelopmentPage['he'] = isWhatsappRoute ? whatsappService[language] : isExchangeRoute ? exchangeInvestigationsPage[language] : isStockCryptoRoute ? stockCryptoPage[language] : isTrainingRoute ? trainingEnrichmentPage[language] : isQuoteCostRoute ? quoteCostReductionPage[language] : isMarketRoute ? marketResearchPage[language] : isIntegrationsRoute ? integrationsPage[language] : isAutomationRoute ? automationAiPage[language] : isFdeRoute ? needsDiscoveryPage[language] : isWebsitesBrandingRoute ? websitesBrandingPage[language] : isSoftwareManagementRoute ? softwareManagementPage[language] : appPage;
   const softwareCase = shmilaClickCaseStudy[language];
   const serviceId = isWhatsappRoute ? 'whatsapp-bot' : isExchangeRoute ? 'crypto-exchange-investigations' : isStockCryptoRoute ? 'stock-crypto-research' : isTrainingRoute ? 'training-enrichment' : isQuoteCostRoute ? 'quote-cost-reduction' : isMarketRoute ? 'market-research' : isIntegrationsRoute ? 'business-integrations' : isAutomationRoute ? 'automation-ai' : isFdeRoute ? 'needs-discovery-fde' : isWebsitesBrandingRoute ? 'websites-and-branding' : isSoftwareManagementRoute ? 'software-management' : 'app-development';
@@ -2692,8 +2692,8 @@ export default function Home() {
         <div className="header-actions">
           <div className="header-chat-links">
             <a className="ai-link" href={withLanguage(navAnchors.assistant)}>{text.nav.assistant}</a>
-            <a className="shmilbot-link" href={shmilBotUrl} target="_blank" rel="noopener noreferrer" aria-label={shmilBotLabel}>
-              {isHebrew ? 'שמילבוט' : 'ShmilBot'}
+            <a className="market-order-cta online-order-cta header-shmilbot-link" href={shmilBotUrl} target="_blank" rel="noopener noreferrer" aria-label={shmilBotLabel}>
+              ShmilBot
             </a>
           </div>
           <div className="language-switcher" role="group" aria-label="Language selection">
